@@ -1,7 +1,10 @@
 from langchain_anthropic import ChatAnthropic
 from langgraph.graph import StateGraph, START, END
 from typing import TypedDict
+from dotenv import load_dotenv
 import os
+
+load_dotenv()
 
 # =========================
 # CHECK API KEY
@@ -59,7 +62,11 @@ print("Type 'exit' to quit\n")
 
 while True:
 
-    user_input = input("You: ")
+    try:
+        user_input = input("You: ")
+    except EOFError:
+        print("\nChatbot: Goodbye!\n")
+        break
 
     if user_input.lower() == "exit":
         print("Chatbot: Goodbye!")
@@ -69,4 +76,4 @@ while True:
         "user_input": user_input
     })
 
-print(f"Chatbot: {result['response']}\n")
+    print(f"Chatbot: {result['response']}\n")
